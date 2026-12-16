@@ -5,24 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1f33" />
     <title>Единый центр поддержки военнослужащих и кандидатов</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="Единый центр поддержки военнослужащих и кандидатов. Консультации по документам, выплатам, медкомиссии и правовым вопросам." />
+    <link rel="icon" type="image/svg+xml" href="/ecp-demo/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Единый центр поддержки" />
+    <meta property="og:title" content="Единый центр поддержки военнослужащих и кандидатов" />
+    <meta property="og:description" content="Консультации по документам, выплатам, медкомиссии и правовым вопросам." />
+    <meta property="og:url" content="/ecp-demo/" />
+    <meta property="og:image" content="/ecp-demo/favicon.svg" />
     <script>
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search.slice(1).split('&').map(function (s) {
-            return s.replace(/~and~/g, '&');
-          }).join('?');
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+      const route = new URLSearchParams(location.search).get('spa');
+      const base = '/ecp-demo/';
+      if (route && route.startsWith(base)) {
+        const url = new URL(route, location.origin);
+        if (url.origin === location.origin && url.pathname.startsWith(base)) {
+          history.replaceState(null, '', url.href);
         }
-      })(window.location);
+      }
+      if (location.pathname === base + 'admin' || location.pathname === base + 'admin/') {
+        const robots = document.createElement('meta');
+        robots.name = 'robots';
+        robots.content = 'noindex, nofollow';
+        document.head.append(robots);
+      }
     </script>
-    <script type="module" crossorigin src="/ecp-demo/assets/index-BVRfA5Vc.js"></script>
-    <link rel="stylesheet" crossorigin href="/ecp-demo/assets/index-DIdeZbF_.css">
+    <script type="module" crossorigin src="/ecp-demo/assets/index-DxfUODyq.js"></script>
+    <link rel="stylesheet" crossorigin href="/ecp-demo/assets/index-Cokpnih8.css">
   </head>
   <body>
     <div id="root"></div>
