@@ -5,9 +5,9 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Единый центр поддержки</title>
     <script>
-      const project = '/ediny-centr-podderzhki/';
+      const projects = ['/ecp-demo/', '/ediny-centr-podderzhki/'];
       const { pathname, search, hash } = location;
-      const base = pathname.startsWith(project) || pathname === project.slice(0, -1) ? project : '/';
+      const base = projects.find((p) => pathname.startsWith(p) || pathname === p.slice(0, -1)) || '/';
       if (pathname !== base) {
         const route = pathname === base.slice(0, -1) ? base : pathname;
         location.replace(base + '?spa=' + encodeURIComponent(route + search + hash));
